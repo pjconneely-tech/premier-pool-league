@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "configured": false,
+  "active": [
+    "CMC",
+    "MPC",
+    "BJC",
+    "MMC",
+    "PJC"
+  ],
+  "fixtures": [
+    {
+      "id": 1,
+      "a": "CMC",
+      "b": "MPC"
+    },
+    {
+      "id": 2,
+      "a": "BJC",
+      "b": "MMC"
+    },
+    {
+      "id": 3,
+      "a": "PJC",
+      "b": "CMC"
+    },
+    {
+      "id": 4,
+      "a": "MPC",
+      "b": "BJC"
+    },
+    {
+      "id": 5,
+      "a": "MMC",
+      "b": "PJC"
+    }
+  ],
+  "scores": {},
+  "tieScores": {},
+  "playoffScores": {},
+  "locked": false,
+  "updatedAt": null
+}
