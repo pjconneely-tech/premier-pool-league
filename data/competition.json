@@ -42,10 +42,11 @@
     }
   ],
   "scores": {
-    "1": 2
+    "1": 2,
+    "2": 3
   },
   "tieScores": {},
   "playoffScores": {},
   "locked": true,
-  "updatedAt": "2026-12-09T11:09:57.742Z"
+  "updatedAt": "2026-12-09T11:15:17.552Z"
 }
