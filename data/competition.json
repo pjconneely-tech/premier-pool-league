@@ -49,8 +49,12 @@
     "5": 2,
     "6": 1
   },
-  "tieScores": {},
+  "tieScores": {
+    "1-BJC-PJC-TTK": {
+      "1": "BJC"
+    }
+  },
   "playoffScores": {},
   "locked": true,
-  "updatedAt": "2026-12-09T11:25:41.876Z"
+  "updatedAt": "2026-12-09T11:33:21.938Z"
 }
