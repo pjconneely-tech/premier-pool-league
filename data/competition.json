@@ -61,7 +61,12 @@
       "3": "PJC"
     }
   },
-  "playoffScores": {},
+  "playoffScores": {
+    "third": [
+      4,
+      2
+    ]
+  },
   "locked": true,
-  "updatedAt": "2026-12-09T11:49:09.856Z"
+  "updatedAt": "2026-12-09T11:56:17.785Z"
 }
