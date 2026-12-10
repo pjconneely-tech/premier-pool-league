@@ -1,4 +1,4 @@
-# Premier Pool League — GitHub-ready v0.8
+# Premier Pool League — GitHub-ready v0.9
 
 Family competition tracker. No database, personal access token, external fonts or paid services required. The website is read-only. The sole administrator signs in to GitHub and runs the management workflow.
 
@@ -18,12 +18,14 @@ Use a mobile browser signed into GitHub (request desktop site if the Actions con
 |---|---|---|---|
 | `publish` | ignored | blank | blank |
 | `draw` | choose 5, 6 + TTK, 6 + EOR, or 7 | blank | blank |
-| `record` | ignored | `L1` | `3-1` |
+| `record` | ignored | `L1` | `2-0` |
 | `record` | ignored | `T1-1` | winner initials e.g. `MPC` |
 | `record` | ignored | `THIRD` | `4-2` |
 | `record` | ignored | `FINAL` | `5-3` |
 | `clear` | ignored | displayed reference | blank |
 | `reset` | ignored | blank | blank |
+
+League matches consist of exactly two frames; valid scores are `2-0`, `1-1` and `0-2`. Wins earn three points, draws one, losses zero. The grand final and third-place playoff remain best of nine and best of seven, respectively.
 
 Scores are always in the **left player–right player** order shown on the public site. The short references are visible in Fixtures, Tie-breaks and Finals. Tie-break references can change if earlier results are corrected. Refresh the public site after each successful deployment before entering another score. Submit only one workflow at a time; GitHub concurrency can cancel older pending runs if you submit several at once. Check that the run completed successfully. If the commit succeeded but deployment failed, run `publish` to deploy the stored state without changing the scores.
 
@@ -33,4 +35,4 @@ Before the first result, `draw` can regenerate fixtures and choose optional part
 
 With Node.js 22+ installed: `node scripts/test.mjs` then `node scripts/build.mjs`. Open `dist/index.html` directly in a browser. This generated page is a read-only snapshot of `data/competition.json`. The same competition engine is used for validation and public standings. No npm install required.
 
-The repository is not deployed yet. Test from your phone and complete a simulated league before recording real scores. Reset after the simulation.
+For an existing v0.8 deployment, reset before upgrading, pull the latest changes, and replace only the six updated files (do not overwrite `data/competition.json`). Push the update to `main`, verify the deployment and test the revised scoring before the official draw.

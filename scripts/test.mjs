@@ -11,10 +11,10 @@ for(const participants of ['5 players','6 players + TTK','6 players + EOR','7 pl
   for(let i=1;i<s.fixtures.length;i++)assert(![s.fixtures[i-1].a,s.fixtures[i-1].b].some(p=>[s.fixtures[i].a,s.fixtures[i].b].includes(p)));
  }
 }
-assert.throws(()=>op(fresh(),'record','L1','3-1'),/draw first/);
+assert.throws(()=>op(fresh(),'record','L1','2-0'),/draw first/);
 let s=fresh('6 players + TTK');s.configured=true;
-for(const [i,score] of ['1-3','2-2','2-2','2-2','3-1','3-1'].entries())s=op(s,'record','L'+(i+1),score);
-assert.throws(()=>op(s,'record','L1','5-0'),/four frames/);
+for(const [i,score] of ['0-2','1-1','1-1','1-1','2-0','2-0'].entries())s=op(s,'record','L'+(i+1),score);
+assert.throws(()=>op(s,'record','L1','5-0'),/two frames/);
 assert.throws(()=>op(s,'draw'),/locked/);
 assert.throws(()=>op(s,'record','FINAL','5-0'),/qualification/);
 let e=createEngine(s);let round=e.competition().rounds[0];assert.deepEqual(round.players,['MPC','PJC','TTK']);
@@ -28,11 +28,45 @@ assert.throws(()=>op(s,'record','THIRD','5-2'),/Winning score/);
 s=op(s,'record','FINAL','5-3');s=op(s,'record','THIRD','1-4');
 assert.equal(createEngine(s).playoffWinner(createEngine(s).playoffGames()[0]),'MPC');
 assert.equal(createEngine(s).playoffWinner(createEngine(s).playoffGames()[1]),'BJC');
-assert.throws(()=>op(s,'record','L1','4-0'),/Confirm/);
+assert.throws(()=>op(s,'record','L1','2-0'),/Confirm/);
 assert.throws(()=>op(s,'record','T1-1','PJC'),/Confirm/);
 assert.throws(()=>op(s,'reset'),/Confirm/);
 let corrected=op(s,'record','T1-1','PJC',true);assert.equal(Object.keys(corrected.playoffScores).length,0);assert.equal(Object.keys(corrected.tieScores).length,1);
-corrected=op(s,'record','L1','4-0',true);assert.equal(Object.keys(corrected.playoffScores).length,0);assert.equal(Object.keys(corrected.tieScores).length,0);
+corrected=op(s,'record','L1','2-0',true);assert.equal(Object.keys(corrected.playoffScores).length,0);assert.equal(Object.keys(corrected.tieScores).length,0);
 assert.equal(op(s,'reset','','',true).configured,false);
 assert.equal(Object.keys(op(s,'clear','FINAL').playoffScores).length,1);
-console.log('PASS: 400 fixture draws; three-way tie, repeat round, playoff scores, validation, corrections and reset.');
+// Two-frame league: all legal scores, point awards, correction and clearing.
+for(const [score,a,b,ap,bp] of [['2-0',2,0,3,0],['1-1',1,1,1,1],['0-2',0,2,0,3]]){
+ let st=fresh();st.configured=true;st=op(st,'record','L1',score);
+ const f=st.fixtures[0],rows=createEngine(st).leagueStandings();
+ const left=rows.find(r=>r.p===f.a),right=rows.find(r=>r.p===f.b);
+ assert.deepEqual([left.fw,left.fl,left.fd,left.pts],[a,b,a-b,ap]);
+ assert.deepEqual([right.fw,right.fl,right.fd,right.pts],[b,a,b-a,bp]);
+ assert.equal(Object.keys(op(st,'clear','L1').scores).length,0);
+ assert.equal(op(st,'record','L1','1-1').scores[1],1);
+ for(const invalid of ['4-0','3-1','2-2','0-0','1-0','0-1','2-1','-1-3'])assert.throws(()=>op(st,'record','L1',invalid),/two frames/);
+}
+// Head-to-head victory settles a tie across the final qualification boundary.
+let h=fresh();h.configured=true;
+for(const [i,score] of ['2-0','1-1','2-0','2-0','1-1'].entries())h=op(h,'record','L'+(i+1),score);
+let he=createEngine(h);let hr=he.leagueStandings();
+assert.equal(hr.find(r=>r.p==='CMC').rank,2);
+assert.equal(hr.find(r=>r.p==='MPC').rank,3);
+assert.equal(he.competition().rounds.length,0);
+// Check every complete two-frame score combination for each participant configuration.
+let combinations=0;
+for(const participants of ['5 players','6 players + TTK','6 players + EOR','7 players']){
+ const st=fresh(participants);st.configured=true;
+ for(let n=0;n<3**st.fixtures.length;n++){
+  let digits=n,draws=0;
+  for(const f of st.fixtures){st.scores[f.id]=digits%3;digits=Math.floor(digits/3);if(st.scores[f.id]===1)draws++;}
+  const en=createEngine(st),{rows,rounds}=en.competition();
+  assert.equal(rows.length,st.active.length);
+  assert(rows.every(r=>r.played===2&&r.fw+r.fl===4&&r.fd===r.fw-r.fl));
+  assert.equal(rows.reduce((sum,r)=>sum+r.fd,0),0);
+  assert.equal(rows.reduce((sum,r)=>sum+r.pts,0),3*st.fixtures.length-draws);
+  assert.equal(en.playoffGames().every(g=>g.qualified),rounds.length===0);
+  combinations++;
+ }
+}
+console.log(`PASS: 400 fixture draws; ${combinations} complete league score combinations; two-frame validation, head-to-head, repeated tie-break, playoff scores, corrections and reset.`);

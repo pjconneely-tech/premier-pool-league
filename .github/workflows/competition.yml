@@ -20,7 +20,7 @@ on:
         type: string
         required: false
       score:
-        description: Score in displayed order (3-1), or tie-break winner initials
+        description: Score in displayed order (league e.g. 2-0), or tie-break winner initials
         type: string
         required: false
       confirm:

@@ -28,7 +28,7 @@ function change(input,opts){
   const parsed=score.match(/^([0-9])\s*[-–]\s*([0-9])$/);
   if(/^L[1-7]$/.test(match)){
    const id=Number(match.slice(1));if(!state.fixtures.some(f=>f.id===id))fail('No such league match.');
-   if(!clear&&(!parsed||Number(parsed[1])+Number(parsed[2])!==4))fail('League score must total four frames, e.g. 3-1.');
+   if(!clear&&(!parsed||Number(parsed[1])+Number(parsed[2])!==2))fail('League score must total two frames: 2-0, 1-1 or 0-2.');
    const val=clear?undefined:Number(parsed[1]);
    if(state.scores[id]===val)return state;
    if(hasTies()||hasPlayoffs())requireConfirm('Changing a league score clears all tie-break and playoff results.');
