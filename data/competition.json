@@ -41,9 +41,11 @@
       "b": "TTK"
     }
   ],
-  "scores": {},
+  "scores": {
+    "1": 2
+  },
   "tieScores": {},
   "playoffScores": {},
-  "locked": false,
-  "updatedAt": "2026-12-09T12:17:00.289Z"
+  "locked": true,
+  "updatedAt": "2026-12-10T15:14:15.362Z"
 }
