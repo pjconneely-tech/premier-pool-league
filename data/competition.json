@@ -1,22 +1,23 @@
 {
   "version": 1,
-  "configured": false,
+  "configured": true,
   "active": [
     "CMC",
     "MPC",
     "BJC",
+    "TTK",
     "MMC",
     "PJC"
   ],
   "fixtures": [
     {
       "id": 1,
-      "a": "CMC",
-      "b": "MPC"
+      "a": "MPC",
+      "b": "BJC"
     },
     {
       "id": 2,
-      "a": "BJC",
+      "a": "TTK",
       "b": "MMC"
     },
     {
@@ -26,18 +27,23 @@
     },
     {
       "id": 4,
-      "a": "MPC",
-      "b": "BJC"
+      "a": "BJC",
+      "b": "TTK"
     },
     {
       "id": 5,
       "a": "MMC",
       "b": "PJC"
+    },
+    {
+      "id": 6,
+      "a": "CMC",
+      "b": "MPC"
     }
   ],
   "scores": {},
   "tieScores": {},
   "playoffScores": {},
   "locked": false,
-  "updatedAt": "2026-12-10T15:24:09.515Z"
+  "updatedAt": "2026-12-10T15:39:07.671Z"
 }
