@@ -2,7 +2,22 @@ import assert from 'node:assert/strict';
 import {fresh,change} from './admin.mjs';
 import {createEngine} from '../src/engine.mjs';
 const op=(s,operation,match='',score='',confirm=false)=>change(s,{operation,match,score,confirm});
-for(const participants of ['5 players','6 players + TTK','6 players + EOR','7 players']){
+// Default participants for the initial competition; MPC remains optional for future draws.
+const expectedRosters={
+ '5 players':['CMC','BJC','TTK','MMC','PJC'],
+ '6 players + MPC':['CMC','MPC','BJC','TTK','MMC','PJC'],
+ '6 players + EOR':['CMC','BJC','TTK','MMC','EOR','PJC'],
+ '7 players':['CMC','MPC','BJC','TTK','MMC','EOR','PJC']
+};
+assert.deepEqual(fresh().active,expectedRosters['5 players']);
+assert.deepEqual(op(fresh('7 players',true),'reset','','',true).active,expectedRosters['5 players']);
+for(const [participants,expected] of Object.entries(expectedRosters)){
+ const drawn=change(fresh(),{operation:'draw',participants});
+ assert.deepEqual(drawn.active,expected);
+ assert(drawn.fixtures.every(f=>expected.includes(f.a)&&expected.includes(f.b)));
+}
+
+for(const participants of ['5 players','6 players + MPC','6 players + EOR','7 players']){
  for(let k=0;k<100;k++){
   const s=change(fresh(),{operation:'draw',participants});
   assert.equal(s.active.length,s.fixtures.length);
@@ -12,7 +27,7 @@ for(const participants of ['5 players','6 players + TTK','6 players + EOR','7 pl
  }
 }
 assert.throws(()=>op(fresh(),'record','L1','2-0'),/draw first/);
-let s=fresh('6 players + TTK');s.configured=true;
+let s=fresh('6 players + MPC');s.configured=true;
 for(const [i,score] of ['0-2','1-1','1-1','1-1','2-0','2-0'].entries())s=op(s,'record','L'+(i+1),score);
 assert.throws(()=>op(s,'record','L1','5-0'),/two frames/);
 assert.throws(()=>op(s,'draw'),/locked/);
@@ -51,11 +66,11 @@ let h=fresh();h.configured=true;
 for(const [i,score] of ['2-0','1-1','2-0','2-0','1-1'].entries())h=op(h,'record','L'+(i+1),score);
 let he=createEngine(h);let hr=he.leagueStandings();
 assert.equal(hr.find(r=>r.p==='CMC').rank,2);
-assert.equal(hr.find(r=>r.p==='MPC').rank,3);
+assert.equal(hr.find(r=>r.p==='BJC').rank,3);
 assert.equal(he.competition().rounds.length,0);
 // Check every complete two-frame score combination for each participant configuration.
 let combinations=0;
-for(const participants of ['5 players','6 players + TTK','6 players + EOR','7 players']){
+for(const participants of ['5 players','6 players + MPC','6 players + EOR','7 players']){
  const st=fresh(participants);st.configured=true;
  for(let n=0;n<3**st.fixtures.length;n++){
   let digits=n,draws=0;

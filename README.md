@@ -1,4 +1,4 @@
-# Premier Pool League — GitHub-ready v0.9
+# Premier Pool League — GitHub-ready v0.10
 
 Family competition tracker. No database, personal access token, external fonts or paid services required. The website is read-only. The sole administrator signs in to GitHub and runs the management workflow.
 
@@ -17,13 +17,15 @@ Use a mobile browser signed into GitHub (request desktop site if the Actions con
 | Operation | Participants | Match | Score |
 |---|---|---|---|
 | `publish` | ignored | blank | blank |
-| `draw` | choose 5, 6 + TTK, 6 + EOR, or 7 | blank | blank |
+| `draw` | choose 5, 6 + MPC, 6 + EOR, or 7 | blank | blank |
 | `record` | ignored | `L1` | `2-0` |
-| `record` | ignored | `T1-1` | winner initials e.g. `MPC` |
+| `record` | ignored | `T1-1` | winner initials e.g. `TTK` |
 | `record` | ignored | `THIRD` | `4-2` |
 | `record` | ignored | `FINAL` | `5-3` |
 | `clear` | ignored | displayed reference | blank |
 | `reset` | ignored | blank | blank |
+
+The default five participants are CMC, BJC, TTK, MMC and PJC. MPC and EOR remain optional for future draws. Choose `5 players` for the initial competition unless EOR confirms, in which case choose `6 players + EOR`.
 
 League matches consist of exactly two frames; valid scores are `2-0`, `1-1` and `0-2`. Wins earn three points, draws one, losses zero. The grand final and third-place playoff remain best of nine and best of seven, respectively.
 
@@ -35,4 +37,4 @@ Before the first result, `draw` can regenerate fixtures and choose optional part
 
 With Node.js 22+ installed: `node scripts/test.mjs` then `node scripts/build.mjs`. Open `dist/index.html` directly in a browser. This generated page is a read-only snapshot of `data/competition.json`. The same competition engine is used for validation and public standings. No npm install required.
 
-For an existing v0.8 deployment, reset before upgrading, pull the latest changes, and replace only the six updated files (do not overwrite `data/competition.json`). Push the update to `main`, verify the deployment and test the revised scoring before the official draw.
+For an existing v0.9 deployment, wait for any active workflow to finish, fetch and pull the latest changes, then replace only the five files in the v0.10 update (do not overwrite `data/competition.json`). Push to `main` and verify the deployment. The existing competition data is preserved: if the previous competition was only a test, use `reset` with confirmation after deployment to show the new provisional five-player roster. Run `draw` once attendance is confirmed. Do not reset a real competition whose results you want to keep.

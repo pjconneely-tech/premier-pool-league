@@ -2,7 +2,7 @@ import {readFileSync,writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {roster,optional,createEngine} from '../src/engine.mjs';
 const file=new URL('../data/competition.json',import.meta.url);
-const choices={'5 players':[], '6 players + TTK':['TTK'], '6 players + EOR':['EOR'], '7 players':['TTK','EOR']};
+const choices={'5 players':[], '6 players + MPC':['MPC'], '6 players + EOR':['EOR'], '7 players':['MPC','EOR']};
 const fail=msg=>{throw new Error(msg)};
 function fresh(players='5 players',configured=false){
  if(!Object.hasOwn(choices,players))fail('Choose a valid participant list.');

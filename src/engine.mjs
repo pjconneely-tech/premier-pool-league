@@ -1,4 +1,4 @@
-const roster=['CMC','MPC','BJC','TTK','MMC','EOR','PJC'];const optional=['TTK','EOR'];
+const roster=['CMC','MPC','BJC','TTK','MMC','EOR','PJC'];const optional=['MPC','EOR'];
 
 function createEngine(state){
 const {active,fixtures,scores,tieScores,playoffScores}=state;

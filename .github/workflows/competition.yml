@@ -11,9 +11,9 @@ on:
         default: publish
         required: true
       participants:
-        description: Participants (only used for draw)
+        description: Participants (draw only; default CMC, BJC, TTK, MMC, PJC)
         type: choice
-        options: ['5 players', '6 players + TTK', '6 players + EOR', '7 players']
+        options: ['5 players', '6 players + MPC', '6 players + EOR', '7 players']
         default: '5 players'
       match:
         description: Match reference (L1, T1-1, FINAL, THIRD)
